@@ -6,6 +6,7 @@ A lightweight, client-side Minecraft Fabric mod for translating chat to and from
 
 - Translate a player's recent incoming messages with `/translate`.
 - Keep independent, newest-first histories for each player, capped at 100 messages.
+- Recognize common server-formatted chat (`username » message`, `username: message`, `<username> message`, and `[username] » message`), including optional rank/channel prefixes when sender metadata is missing.
 - Optionally translate ordinary outgoing chat automatically while leaving the text in the chat input unchanged.
 - Never transform slash commands or add translated outgoing messages to incoming history.
 - Store the automatic-translation setting locally between game launches.
@@ -49,7 +50,7 @@ The distributable JAR is written to `build/libs/`. To run the client in a develo
 | `/translate reset` | Reset settings by disabling automatic outgoing translation. |
 | `/translate help` | Show command help. |
 
-Only player-sent messages are recorded. History is kept separately for each sender, capped at 100 messages, and cleared when leaving a server. An unavailable message produces an explanatory error.
+Only player-sent messages are recorded. In addition to normal player chat events, common formats such as `username » message`, `username: message`, `<username> message`, `[username] » message`, and rank/channel-prefixed versions are recognized when a server sends them as system chat without sender metadata. A bare bracket label is not treated as a player name, to avoid confusing system tags with senders. History is kept separately for each sender, capped at 100 messages, and cleared when leaving a server. An unavailable message produces an explanatory error.
 
 Example: if the newest message from `Alex` is `Pmttw`, `/translate Alex` displays `Hello`. `/translate Alex 2` translates the second-newest stored message from Alex.
 

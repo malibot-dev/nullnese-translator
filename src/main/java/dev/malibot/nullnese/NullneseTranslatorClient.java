@@ -25,8 +25,15 @@ public final class NullneseTranslatorClient implements ClientModInitializer {
             if (sender != null) {
                 String originalText = signedMessage == null ? message.getString() : signedMessage.signedContent();
                 HISTORY.add(sender.name(), originalText);
+            } else {
+                FormattedPlayerChat.parse(message.getString())
+                        .ifPresent(playerMessage -> HISTORY.add(playerMessage.username(), playerMessage.message()));
             }
         });
+
+        ClientReceiveMessageEvents.GAME.register((message, overlay) ->
+                FormattedPlayerChat.parse(message.getString())
+                        .ifPresent(playerMessage -> HISTORY.add(playerMessage.username(), playerMessage.message())));
 
         ClientSendMessageEvents.MODIFY_CHAT.register(settings::translateOutgoing);
 
